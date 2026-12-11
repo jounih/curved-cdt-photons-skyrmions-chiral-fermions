@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=7.25in,paperheight=9.45in,top=.76in,bottom=.79in,left=.80in,right=.80in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,xcolor,pgfplots,fancyhdr}
+\pgfplotsset{compat=1.18,every axis/.append style={width=.96\linewidth,height=5.5cm,axis lines=left,tick align=outside, tick label style={font=\small},label style={font=\small},ymajorgrids,grid style={black!10},legend style={draw=none,font=\small,fill=white},thick,mark size=2pt}}
+\definecolor{ink}{HTML}{174C54}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{Lattice field theory}}\fancyhead[R]{\small Quenched causal triangulations}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{3pt plus 1pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\topic}[1]{\clearpage\section{#1}}
+\newcommand{\panel}[2]{\par\begin{center}#1\end{center}{\small\noindent #2\par}\medskip}
+\newcommand{\figcap}[1]{\refstepcounter{figure}\textbf{Figure \thefigure.} #1}
+\newcommand{\tabcap}[1]{\refstepcounter{table}\textbf{Table \thetable.} #1}
+\input{paper_data}
+\begin{document}
+\thispagestyle{plain}
+{\small\color{ink}\textsc{Mathematical physics \hfill Paper K}}\par\medskip
+{\raggedright\LARGE\bfseries Gauge response, chiral curvature, and fermion binding on fluctuating \(3+1\)-dimensional causal dynamical triangulations\par}
+\bigskip
+\noindent\textbf{Abstract.}
+Can an irregular four-dimensional lattice support a resolved gauge response and a localized fermion bound to a topological texture? We study quenched four-tori from causal dynamical triangulations (CDT). Two determinations of the photon stiffness, one from boundary twists and one from the Alexander--Whitney cup product, give flat-normalized stiffnesses of \PhotonRange{} across five volumes. On three matched snapshots, both chiral curvature sectors have more extended infrared than ultraviolet modes in their traceless and scalar channels. Four separated overlap sources per mesh reproduce a steeper mean decay as the squared Wilson gap narrows. On twelve independently seeded geometries, the color-loop phase on commuting backgrounds scales approximately quadratically with field strength for an anomalous eight-plet and quartically for the complete Standard Model generation. At fixed temporal aspect the photon stiffness still depends on burn-in. Finally, on spatial slices of two of the photon geometries, a degree-one Skyrmion binds a fermion level that passes through zero as the Yukawa mass increases. Reversing the degree reverses the signed flow. These results concern specified finite-volume operators at fixed lattice spacing.
+
+\section{What a shared geometry lets us test}
+Translation invariance ordinarily gives a lattice excitation a momentum label. On a single curved triangulation, even the question of how to identify the same polarization after changing a boundary condition needs a prescription. We use the topology of a marked torus for the gauge field and the probability density of an individual eigenvector for the bound state. Both constructions survive the loss of translation invariance.
+
+CDT supplies a sum over foliated geometries \cite{cdt}. Here the geometry fluctuated during sampling and was frozen for each measurement. The most direct coupling in this study is the Yukawa coupling to a specific relaxed field. Sharing a geometry permits matched controls across the other sectors. Integrating their actions together would change the distribution of geometries and defines a different calculation.
+
+\topic{The archived four-tori}
+Let \(N_4\) denote the number of four-simplices. On the primal complex, a photon potential lives on oriented edges. Its exterior derivative lives on triangles. On the dual graph, a spinor lives at a four-simplex and hops across a shared tetrahedral face. The self-dual connection acts on oriented dual edges. On a spatial slice we instead place a spinor in each child tetrahedron. These distinctions determine both the inner products and the meaning of a spectral gap.
+
+\panel{\GeometryRows}{\tabcap{Parent configurations of the photon experiment. Chain and sweep together specify the sample at the indicated volume. Repeated seed values at different volumes refer to distinct meshes.}}
+
+Two of these parents, \(N_4=3072,6048\), supply the spatial textures. Their archived geometry digests match those used for the photon measurement. The three smallest parents enter the self-dual curl calculation. The smallest also supplies the noncommuting mixed-generation loop. The admissible gauge and two-chirality curvature comparisons use the 1536, 6048 and 12288 parents. The overlap study has a second small-volume seed as a check of sensitivity to geometry. The largest parent was recovered from its archived ordering. Each comparison below names its support because equal four-volume alone does not identify a lattice.
+
+A time cycle is marked by the foliation. The flat calibration uses a periodic staircase with a coordinate spatial cycle. In the curved calculation we remove the time direction from the harmonic subspace and project a high-leverage edge into the remainder. This supplies a reproducible second twist on each snapshot. Its spatial direction need not agree across snapshots. The controls for the static and fermion experiments use periodic spatial meshes, with an equal-volume comparison for the smaller curved slice.
+
+Lengths and energies are in the lattice units of the corresponding operator. A spatial subdivision resolves the texture inside fixed parent tetrahedra. It leaves the parent geometry and sampling measure fixed. The archived volume scan also varies the temporal aspect. Neither operation implements a line of constant physics along which one could take a continuum limit.
+
+\topic{Twisting the harmonic photon sector}
+Write \(d_k\) for the oriented coboundary and \(d_k^\dagger\) for its adjoint in the positive lumped cochain metrics. Harmonic one-forms satisfy \(d_1v=d_0^\dagger v=0\). The periodic four-torus has \(b_1=4\). Its untwisted Hodge operator therefore has a zero sector before any fit to a dispersion relation. A twist probes the energy cost of lifting that degeneracy.
+
+For a real harmonic one-form \(u\), put \(U_{ij}=\exp(i\epsilon u_{ij})\).
+The twisted differentials on a positively ordered triangle are
+\begin{align}
+(d_U f)_{ij}&=U_{ij}f_j-f_i,\\
+(c_U v)_{012}&=U_{01}v_{12}-v_{02}+v_{01}.
+\end{align}
+Closure of \(u\) gives \(U_{01}U_{12}=U_{02}\), hence \(c_Ud_U=0\). This identity holds at finite angle. In particular, applying \(d_U\) to a scalar eigenvector with nonzero eigenvalue produces a one-form eigenvector of the same eigenvalue. This is the longitudinal branch.
+
+For the direct measurement we diagonalize the twisted one-form Laplacian near zero, identify the gradient direction within the lifted subspace, and diagonalize the curl energy on its orthogonal complement. Using squared differential norms resolves energies of order \(\epsilon^2\). At \(\epsilon=10^{-4}\) the separate scalar solve reproduces the longitudinal energy to relative error below \(5.7\times10^{-14}\).
+
+There is also a zero-twist construction. Differentiating \(c_Uv\) at zero gives \(i(u\smile v)_{012}=iu_{01}v_{12}\). A first-order adjustment of \(v\) contributes an exact two-cochain. Minimizing the curl energy over that adjustment removes the exact component of the cup. Closure then leaves the harmonic projection \(P_2(u\smile v)\). On \(v\perp u\), the polarization eigenvalues follow from the quadratic quotient
+\begin{equation}
+ Q_u(v)=\frac{V\,\|P_2(u\smile v)\|_2^2}{\|u\|_1^2\,\|v\|_1^2}.
+\end{equation}
+Here subscripts specify cochain degree and \(V\) is the sum of vertex volume weights. The finite-twist estimator in the same units is \(V\lambda_{\perp}(\epsilon)/(\epsilon^2\|u\|_1^2)\). The direct estimator requires resolving a lifted eigenvalue. The cup estimator requires projecting a closed two-cochain off the image of \(d_1\). On the smallest mesh the six pair products were independently checked for closure, coclosure after projection, and rank. Their time-transverse restriction makes the comparison sensitive to all three polarization eigenvalues, including any splitting.
+
+\topic{Calibration and the measured stiffness}
+The reference cell provides a normalization independent of a fit. Summing the simplex types of the rigid staircase gives a one-form Gram matrix with diagonal \(1/4\) and off-diagonal \(1/12\). The time-wedge Gram has diagonal \(1/6\) and off-diagonal \(1/24\). Subtracting the projection along time in the one-form metric gives the transverse Schur complement. With the cell normalization the resulting generalized-eigenvalue matrix is \(3I\). Dividing \(Q_u\) by three sets the flat squared speed to unity.
+
+\panel{\begin{tikzpicture}\begin{axis}[xlabel={Four-volume \(N_4\)},ylabel={Flat-normalized \(c_{\rm eff}^2\)},xmin=800,xmax=13000,ymin=.44,ymax=.82,xtick={1536,3072,6048,9600,12288},scaled x ticks=false,xticklabel style={font=\footnotesize},legend pos=north east]
+\PhotonPlot\legend{Time twist,Spatial twist}\end{axis}\end{tikzpicture}}{\figcap{All three transverse polarizations for each marked direction. Each symbol is an eigenvalue. Nearby polarizations overlap at this scale. The vertical spread within a group describes anisotropy on one mesh.}}
+
+The observed range is \PhotonRange{} in flat units. Across directions, polarizations, and the rigid control, the maximum absolute difference between the small-twist and cup results in the original units rounds to \CupError{} on the rigid control. All cases lie below \(1.23\times10^{-10}\). The ordered cup is an exact cochain formula. The harmonic projection on the curved meshes uses floating-point least squares. Only the rigid calibration uses rational arithmetic.
+
+An earlier finite-momentum check combined temporal twists and attempted a real-cosh dispersion fit. Even the matched flat propagator, independently reproduced with a longer temporal cover, failed the admissibility test at the available spatial momenta. The infinitesimal twist answers a narrower question by varying a boundary character continuously. The zero intercept is fixed by torus cohomology. Propagation with a universal speed and a pole in a continuum correlation function remain to be measured.
+
+\topic{Photon stiffness at fixed temporal aspect}
+Does the variation in the archived time-twist stiffness survive a geometry average at matched temporal aspect? We compare $(N_4,T)=(1536,4)$ and $(3750,5)$, for which $T/N_4^{1/4}$ is identical. At each size six independent seeds sample the same bare couplings $(\kappa_0,\Delta,\kappa_4)=(2,0.15,1.3)$ and volume penalty $0.08$. Three starts distribute the initial births uniformly and three concentrate them. Each chain supplies its first exact-volume mesh after each of two burn-in thresholds. Pairing the observations by seed isolates the change with sampler age.
+
+\panel{\small\AgeRows}{\tabcap{Middle of the three ordered time-twist stiffnesses, $c_2^2/3$, at each burn-in threshold. Errors are delete-one-chain jackknife standard errors. The last column uses the six within-chain differences.}}
+
+On the larger meshes the middle branch falls by more than its paired error when the burn-in doubles. The smaller meshes shift in the opposite direction. Holding the temporal aspect fixed leaves the spatial shape free to fluctuate. An equilibrium comparison of volumes requires stability under further extensions of the chains at each size. These ensembles do not yet establish equilibrium, thermodynamic phase membership or a common continuum photon speed.
+
+\topic{A nonnegative self-dual connection curl}
+The continuum motivation for the tensor experiment is propagation of metric fluctuations. A direct discretization with curvature subtraction gives a warning. On the \(6048\)-simplex parent, the curvature-corrected transverse tensor operator has lowest eigenvalue \(-33.49\). Its lowest modes are strongly localized. Four APE updates of the separate connection-only tensor transport instead give a ratio of median ultraviolet to infrared normalized inverse participation ratios (IPR) of approximately \(20.3\) in the selected transverse band. This statistic depends on the band definition.
+
+For the chiral construction, the geometric \(\mathrm{SO}(4)\) face rotations induce \(\mathrm{SO}(3)_+\) transport on self-dual bivectors. In this Ashtekar-type construction each APE update averages the link with its reverse-path staples and projects the result to a proper rotation. The covariant curl \(C\) transports edge values to the base vertex of each oriented dual hinge polygon before summing. With covariant gradient \(D\) and positive primal-area to dual-area weights \(W_2\), the operator satisfies
+\begin{equation}
+\langle v,H_+v\rangle=\|W_2^{1/2}Cv\|^2+\|D^\top v\|^2 .
+\end{equation}
+The curvature can make \(CD\ne0\). Nonnegativity holds nonetheless, including for the antiperiodic boundary condition. Strict positivity of a measured lower edge is a separate finite-mesh observation.
+
+\panel{\SpinRows}{\tabcap{Self-dual curl on the three tested parents. IPR sums the squares of edge probabilities. The last column is the mean absolute change of the sorted infrared levels under a temporal \(\pi\) twist in units of the periodic infrared spacing.}}
+
+Smearing spreads the infrared modes and increases their boundary sensitivity in every pair of rows. A small spacing amplifies the ratio on the smallest mesh. The operator acts on a chiral one-form with additional components and differs from the curvature-subtracted tensor operator in both space and units. Positivity rules out a negative quadratic direction here. Identifying two propagating helicities would require a projected correlator with a controlled pole.
+
+\topic{Photon and curvature channels on matched tori}
+All three time-twist stiffnesses fall across the curved snapshots in Table~\ref{tab:timecup}. Volume, shape and time extent vary together, with one configuration per volume.
+
+\panel{\small\TimeCupRows}{\tabcap{\label{tab:timecup}Time-twist stiffness in lattice units. The first row is the flat staircase, where the exact answer is three on each polarization. The remaining rows use curved meshes.}}
+
+After four geometric $\mathrm{SO}(4)$ APE steps, we take the skew part of each chiral hinge holonomy, transport its axial vector into each incident simplex and divide by dual area. A least-squares reconstruction on the ten hinge planes gives a local chiral block. For its symmetric part $S$ write $s={\rm tr}(S)/3$ and $W=S-sI$. The five traceless coordinates transform as spin two under local frame rotations. The scalar $s$ is the candidate $0^+$ channel. The sine-of-angle estimator attenuates large rotations, and smearing can move the connection away from Levi-Civita transport.
+
+\panel{\small\CurvatureRows}{\tabcap{The ratio $R_J$ divides the mean ultraviolet IPR by the mean infrared IPR in channel $J$, using four curl eigenmodes at each spectral edge. The last columns give the lowest chiral operator level and its negative-mode count.}}
+
+We use orthonormal frames from the polar factors of projected harmonic cups. The IPR sums squared simplex fractions of channel energy. Both infrared channels are more extended in each chirality. Their ratios vary sharply across meshes. Gram positivity gives zero negative modes for either curl. Identifying a graviton or a bound scalar geon requires gauge-controlled physical poles.
+
+\topic{Overlap fermions and the two paired axes}
+A spin connection needs signs as well as orthogonal frame rotations. On each dual face the product of spin lifts must reproduce the oriented half-deficit rotation. Solving the resulting binary hinge equations fixes a compatible set of signs. With opposite hoppings related by adjunction, the Hermitian Wilson kernel \(H_W\) defines the overlap operator in unit lattice normalization \cite{neuberger},
+\begin{equation}
+D_{\rm ov}=1+\gamma_5\,{\rm sign}(H_W),\qquad
+\{\gamma_5,D_{\rm ov}\}=D_{\rm ov}\gamma_5D_{\rm ov}.
+\end{equation}
+The largest archived Ginsparg--Wilson defect is \GWError. A nonzero kernel gap makes its spectral projectors smooth under sufficiently small perturbations.
+
+\panel{\GapRows}{\tabcap{Ungauged Wilson gaps at \(M_0=1\). These are gaps of the kernel used in the sign function. Volume-uniform locality would require a uniform gap or mobility-edge argument.}}
+
+On the \(\mathrm{USp}(4)_C\times\mathrm{SU}(2)_L\times\mathrm{SU}(2)_R\) restriction the sewn frames of the gapped transport are symplectic. A unitary symplectic frame transition has determinant \(+1\), which fixes its determinant holonomy \(W(C)\). The mixed-chirality loop agrees with unity to about \(1.43\times10^{-14}\). On the independent \(\mathrm{SU}(3)_C\times\mathrm{U}(1)_{B-L}\) restriction the weak links are trivial. An antiunitary with square \(-1\) exchanges conjugate sectors. Their phases cancel, and a nonsingular paired kinetic determinant is a squared modulus. An actual zero mode permits a vanishing determinant.
+
+The distinction matters numerically. All-link Haar color fields reduce the gap on the smallest mesh to about \(0.000245\); the loop estimate misses its \(10^{-13}\) tolerance. The bounded-link loop differs from unity by \(6.56\times10^{-14}\). On the independent finite-support loop the two sector phases are approximately \(+0.004173\) and \(-0.004173\) rad; the residual sum is \(5.58\times10^{-15}\) rad. This cancellation tests the color pairing even when each sector carries a resolved phase. Separately, tuning \(M_0\) near two closes the ungauged gap at individual crossings and lengthens the overlap tails. The two seed indices at mass two are zero and minus two. A unit measure holonomy is compatible with these different indices.
+
+\topic{The complete generation on a mixed loop}
+The two antiunitary restrictions do not supply a sewing relation for simultaneous independent color and weak fields. Replacing the symplectic color links by complex \(\mathrm{SU}(4)\) links in the earlier chiral test produces nonzero bare phases on both seeds. To test that case, three links incident to one site carry noncommuting color and \(B-L\) factors and independent left and right weak doublets. A single multiplier \(\epsilon\) scales their generators. The closed orbit rotates the site by \(\exp(2\pi i t G)\), with color generator \({G=\mathrm{diag}(1,-1,0,0)}\). Projector transport gives the bare phase \(-2\pi\,{\rm Tr}(PG)\) modulo \(2\pi\). A finite-rank resolvent calculation extracts the local projector charge on the gapped orbit.
+
+\panel{\begin{tikzpicture}\begin{loglogaxis}[xmin=.11,xmax=1.15,ymin=6e-10,ymax=4e-4,xlabel={Link strength \(\epsilon\)},ylabel={Absolute phase (rad)},xtick={.125,.25,.5,1},xticklabels={\(1/8\),\(1/4\),\(1/2\),\(1\)},legend pos=north west]
+\PhasePlot\legend{Incomplete eight,Full sixteen}\end{loglogaxis}\end{tikzpicture}}{\figcap{The same closed orbit at four nonzero strengths. The identity-link endpoint has zero phase in both arms and is omitted on the log scale. Segments guide the eye.}}
+
+At one-eighth strength the incomplete multiplet gives \PhaseEight{} rad and the full generation \PhaseFull{} rad, a ratio of \PhaseRatio{} using the unrounded data. The incomplete multiplet also approaches zero. The two quadrature orders agree to within \(10^{-12}\), below either weak-field signal. At full strength its phase is smaller than the full generation's phase. No uniform suppression holds along the scan.
+
+The local representation-theory statement is stronger in one respect and weaker in another. For arbitrary integer Cartan parameters the sums of the first and third powers of the weights vanish in the complete generation; the incomplete doublet has a nonzero cubic witness. These identities constrain local anomaly coefficients. A bare projector phase on one gauge orbit is a different quantity from a gauge-invariant chiral measure over all orbits \cite{luscher}. Scaling a link generator at fixed spacing cannot measure a power of the lattice spacing.
+
+\topic{Overlap locality on admissible gauge fields}
+To compare the Wilson gap with the decay of the overlap operator on the same background, we turn on all three factors of $\mathrm{SU}(3)_C\times\mathrm{SU}(2)_L\times\mathrm{U}(1)_Y$. A seeded link phase $u$ enters as $\mathrm{diag}(u,\bar u,1)$, $\mathrm{diag}(u,\bar u)$ and $u$, respectively, with integer hypercharge $6Y$. Four APE steps mix each link equally with its mean reverse staple and project back to the group. These fields have curvature and commute in internal space. The initial amplitude is chosen separately on each mesh to target a maximum plaquette norm near $0.028$.
+
+\panel{\small\LocalityRows}{\tabcap{Full-strength smeared fields at $M_0=1$. The plaquette maximum runs over every dual hinge and generation weight. The squared Wilson gap is the numerical minimum over charge sectors. The last two columns describe the overlap shell fit.}}
+
+For represented charge $k$ and hinge angle $\Phi_p$, the departure from identity is $|1-\exp(ik\Phi_p)|$. Every hinge satisfies the chosen bound $1/30$ at every tested strength. Charge conjugation relates the spectra at opposite $k$. The smallest eigenvalue of $H_W^2$ falls across the three full-strength backgrounds and remains positive at each measured point. The ungauged table earlier in the paper quotes the unsquared gap.
+
+We apply the overlap kernel to four spin sources at simplex zero, combine the internal multiplicities in the block Frobenius norm, and average over shells at fixed graph distance $d$. A linear fit to the log shell amplitude over $2\leq d\leq9$ gives the slope $-\nu$. This source-zero fit supplies a baseline for varying the source at fixed geometry.
+
+\topic{Source dependence and Wilson-mode support}
+Starting from simplex zero, we add the simplex farthest from its nearest selected source until there are four sites. For each site we repeat the four-spin-column shell measurement with the same charge multiplicities and distance window. The mean decay steepens from the smallest to the largest mesh. The individual slopes on the two largest meshes overlap. The spread measures source dependence within each snapshot. Geometry-to-geometry uncertainty at fixed volume remains unmeasured for this observable.
+
+\panel{\small\SourceRows}{\tabcap{Mean decay coefficient and sample standard deviation across four source sites per mesh. The remaining columns give the lowest squared Wilson eigenvalue, its effective site count and volume fraction, and the mean fraction for twelve interior modes.}}
+
+For a normalized Wilson eigenvector let $p_x$ be the sum of its four spin probabilities at simplex $x$. Then $N_{\rm eff}=1/\sum_x p_x^2$ and $f=N_{\rm eff}/N_4$. The minimum over represented charges occurs at $|k|=6$ on all three meshes. In that sector we compare the ground state with the twelve signed Wilson levels nearest $+2$, averaging their individual support fractions. At $N_4=12288$ the ground state occupies $28\%$ of the mesh against $63\%$ for the interior band, a factor of $2.25$ in relative concentration. Its absolute support grows from 1024 to 3448 sites. This finite-volume comparison identifies a difference between spectral regions. Establishing an Anderson mobility edge would require energy-resolved scaling that distinguishes bounded localization lengths from extended states as volume grows.
+
+\topic{Selective suppression on the admissible color loop}
+At simplex zero, rotate color by $\mathrm{diag}(e^{it},e^{-it},1)$ for $0\leq t\leq2\pi$. We compute the local trace of the positive Wilson projector against this generator, conjugating the right-handed representations into the all-left convention. Each strength rescales the same raw link field before repeating the four smear steps on that mesh.
+
+\panel{\small\ColorRows}{\tabcap{Absolute determinant phases in radians. The sensitivity $\delta_{16}$ propagates the observed change between two Chebyshev orders to the full-generation trace. It estimates numerical resolution.}}
+
+Each halving reduces the eight-plet phase by about four on all three meshes. On the smallest mesh the first halving reduces the sixteen-plet phase by a factor of $15.8$, with the second point already close to its order sensitivity. On the larger meshes the full phase falls below sensitivity at all four strengths. Ratios of these unresolved values cannot measure an exponent.
+
+Charge conjugation makes the local spin trace even in the common Cartan field. The complete generation cancels the quadratic response on this path through the sum of color-generator weights times squared effective charges. A quartic leading response is compatible with the first halving. These measurements establish neither a universal power for the bare phase nor a lattice-spacing law: only the field strength was varied. The noncommuting mixed-generation experiment samples a different path.
+
+\topic{Field-strength powers on twelve curved meshes}
+We repeat the commuting color loop on the twelve primary fixed-aspect geometries. Write $P(k)$ for the local positive-projector spin trace at charge $k$. Up to a common orientation sign, the phases in units of $2\pi$ are $P(3)-P(1)$ and $3P(3)-2P(1)-P(5)$. Charge conjugation makes $P$ even. The second stencil annihilates both the constant and the quadratic term since $3\cdot 3^2-2\cdot 1^2-5^2=0$.
+
+Direct subtraction loses precision as the field weakens. At each strength $\epsilon$ we smear the rescaled field afresh, sample the local trace at auxiliary charges $16j/\epsilon$ for $j=0,\ldots,6$, and interpolate in charge squared. Applying the exact charge moments before summing avoids cancellation between order-one traces. Smooth interpolation between the auxiliary charges is a numerical assumption. Only the physical charges enter the admissibility claim.
+
+\panel{\PowerRows}{\tabcap{Mean of six separately fitted exponents per volume, with delete-one-geometry jackknife standard errors. Each unweighted fit uses $\log|\phi|$ against $\log\epsilon$ at $1,0.707,0.5,0.354,0.25$. The errors describe variation across meshes and exclude interpolation systematics.}}
+
+The twelve individual exponents range from $1.99936$ to $2.00175$ for the eight-plet and from $3.99983$ to $4.00051$ for the sixteen-plet. Thus halving the field suppresses the two responses by factors near $2^2$ and $2^4$. As an independent check, a fourth finite difference through the sign polynomial evaluates the full stencil using physical charges alone. On one mesh per size it agrees with the reconstructed sixteen-plet phase at both endpoints to relative error below $10^{-5}$. This tests the residual signal where direct subtraction is least reliable. The measured $O(F^2)$ and $O(F^4)$ responses concern this loop at fixed spacing. Testing an $a^2$ law or cancellation on general gauge paths requires separate data.
+
+\topic{Interior static minima on spatial slices}
+A spatial texture assigns a unit quaternion \(q_i\in S^3\simeq\mathrm{SU}(2)\) to each vertex. The word knot here refers to the degree of a map from the oriented spatial three-torus into the target three-sphere. The topological label in the calculation is the signed inverse-image count \(B\). Integrating signed target volumes over oriented children gives an independent numerical check of the same degree.
+
+A single metric-preserving subdivision splits each parent tetrahedron into eight children. The spatial mesh thereby resolves a degree-one initial condition with all neighboring quaternions in a common smooth regime. The relaxation balances quadratic, quartic and sextic terms, with the sextic coupling set to unity in the recorded solid-angle units. The solver starts from the first prepared core location passing the smoothness criterion. Topological vetoes and barrier forces are disabled during relaxation.
+
+\panel{\StaticRows}{\tabcap{Refined curved endpoints. All four have \(B=1\). The last column is the lowest mass-weighted horizontal Hessian eigenvalue after removing target rotations. The Yukawa calculation uses the \(c_4=9\) endpoint on each slice.}}
+
+The minimum edge dot products clear the admissibility threshold \(-1/3\) with room to spare. Removing the target rotation directions is essential when testing local stability: those directions do not change the static energy. Small gradients, positive horizontal curvature and interior edge values together supply evidence for a local minimum. The initialization selects a basin and leaves its probability under random starts undetermined.
+
+The degree also survives in the flat periodic comparisons. The larger slice's nearest-volume flat parent has a different number of cells, so it supplies a less precise volume match. Changing how the refined edge length enters the quartic coupling still yields interior minima in the smaller curved test. The strongest radius-coupled normal mode accounts for only a small share of the total response. Assigning a unique breathing resonance or a continuum rest mass would go beyond this stationary calculation.
+
+\topic{The spinor coupled to the relaxed texture}
+To test binding, freeze the relaxed \(c_4=9\) field and evaluate its radial interpolation at each tetrahedron's barycentre. Let \(L_{ts}\) carry a spatial spinor across a shared face from child \(s\) to child \(t\). Tangents and opposed outward normals fix the frame rotation. A binary hinge solve fixes a compatible spin lift. The curved calculation uses one recorded spin structure per slice. The flat control uses periodic transport.
+
+For face area \(A\), child volume \(V_t\) and outgoing normal \(n\), set \(w=A/(2V_t)\). The kinetic hopping is \(-iw\,\sigma\cdot n\,L_{ts}\). The Wilson hopping is \(-wL_{ts}\) with the sum of incident weights on the diagonal. Its connection Laplacian \(W\) is positive semidefinite by the sum of squared transported differences. In a basis with chiral Pauli matrices \(X,Y,Z\), spin matrices \(\sigma\), and isospin matrices \(\tau\), the spatial Hamiltonian is
+\begin{align}
+H(q;m)&=ZD+XW+m\,M(q),\\
+M(q)&=Xq_0+Y\,\boldsymbol\tau\cdot\mathbf q .
+\end{align}
+The spatial Wilson coefficient is one. This is a regulated chiral Yukawa coupling in the spirit of the valence-level calculation of Kahana, Ripka and Soni \cite{kahana}. Its Wilson term breaks axial symmetry. The level is a state of this Hamiltonian; a measurement of definite Weyl chirality would require an additional observable.
+
+Two algebraic properties give unusually direct tests. A unit quaternion gives \(M^\dagger M=I\). Conjugation of the pion field reverses the energy through \(YH(q;m)Y=-H(\bar q;m)\), with \(Y=i\beta\gamma_5\) in these conventions. For a generic pion field the combined spin and isospin sewing map has square \(+1\), so an isolated crossing is allowed. This contrasts with the spin-only Kramers doublets in the identity vacuum.
+
+At \(q=I\) one has \(H(I;m)^2=H(0)^2+2mW+m^2I\), where \(H(0)\) denotes the massless operator. Thus \(|E|\ge m\) at every nonnegative mass, including between scan points. At the equally constant \(q=-I\) the cross term changes sign. In fact the difference from the massless square is then \(m^2I-2mW\). Local unitarity of the Yukawa matrix is common to both constant fields. Their opposite interference with the Wilson operator explains how a topologically trivial field can enter the identity-vacuum gap.
+
+\topic{A level passes through zero}
+For each positive sampled mass we compare the knot energy of smallest magnitude with the identity-vacuum threshold on the same geometry. Both curved knots lie below their matched thresholds throughout this scan. The stricter inequality \(|E|<m\) first holds at the sampled mass \(1.5\) on the curved slices. On the periodic flat knot it already holds at \(0.2\).
+
+\panel{\begin{tikzpicture}\begin{axis}[xlabel={Yukawa mass \(m\)},ylabel={Signed nearest level \(E\)},ymin=-.55,ymax=1.75,legend pos=north east,xtick={0.2,0.6,1,1.5,2,2.5,3},ytick={-.5,0,.5,1,1.5},xmin=0,xmax=3.1]
+\FlowPlot\legend{Curved 1296,Curved 1704,Flat 1296}\end{axis}\end{tikzpicture}}{\figcap{Discrete Kahana--Ripka-type flow. Labels give child tetrahedron counts. Symbols denote solves at positive mass; connecting segments interpolate the samples visually. The isolated roots use independent refinement.}}
+
+The refined curved roots are \(2.4618\) and \(2.6476\). Both adjacent solves at \(m_*\pm0.001\) track the central state with squared overlap above \(0.99999\). Its analytic slope from the expectation of \(\partial_m H=M(q)\) is \(-0.7352\) and \(-0.7560\), respectively. The opposite signs therefore belong to a tracked level, even though ordering the spectrum by absolute energy alone need not track any particular state.
+
+There is also an endpoint count. Since \(\|M(q)\|=1\), Weyl's inequality bounds the motion of every \emph{ordered} eigenvalue by \(|\delta m|\). The exclusion intervals from successive measured gaps cover the path through \(m=2\). Between two and three only one initial level can reach zero; all other final levels lie outside the reach of zero as well. Its endpoint signs give net flow \(-1\), counting upward crossings positively. Energy reflection gives \(+1\) on the anti-knot, with \(|E(q)+E(\bar q)|<10^{-14}\) in independent solves at \(m_*+0.01\). For the flat control the count starts at \(0.2\), since the massless periodic vacuum has zero modes. The count uses the numerical low spectra as input to the exact bound.
+
+\topic{Where the crossing state lives}
+Let \(p_t=\|\psi_t\|^2\) sum the spin, isospin and chiral probabilities on tetrahedron \(t\). Rank the equal-volume cells by the magnitude of their signed baryon charge. The core observable is the sum of \(p_t\) over the highest decile of that ranking. A uniform state would put approximately a tenth of its probability there. Unlike a single peak, this regional statistic is insensitive to which of two nearby sites attains the maximum.
+
+\panel{\begin{tikzpicture}\begin{axis}[width=.86\linewidth,height=4.5cm,ymin=0,ymax=100,xmin=.45,xmax=3.55,xtick={1,2,3},xticklabels={Curved 1296,Curved 1704,Flat 1296},ylabel={Core probability (\%)},bar width=23pt]
+\CorePlot\end{axis}\end{tikzpicture}}{\figcap{Probability at the refined root on the top charge decile. The two curved fractions are \(56.7\%\) and \(64.6\%\). On the flat knot the concentration is stronger still.}}
+
+\panel{\small\LevelRows}{\tabcap{Root mass, matched identity gap, nearest competing absolute energy, and Pearson correlation of \(p_t\) with absolute baryon density. The last column refers to a separate constant negative field at \(m=3\).}}
+
+On the curved slices the probability and charge maxima are four dual edges apart; on the flat control they coincide. Both the decile probability and the positive Pearson correlations support concentration within a core region on the irregular meshes. The flat result shows that curvature is unnecessary for this binding signal.
+
+The negative constant field has degree zero, yet its last-column gaps lie below three. Consequently the mere observation of a sub-gap level cannot diagnose winding. The evidence for a Skyrmion-bound level rests on the measured winding of the actual field, isolation and tracking of a signed crossing, and spatial association of its eigenvector with the charge. Fermion occupation, sea contributions and feedback on the relaxed texture remain unspecified.
+
+\topic{Verification and physical scope}
+The verifier regenerates every table and figure from six probe archives, checks shared geometry and field digests where available, and tests the gap inequalities used in the crossing count. That count assumes the archived low levels are complete in the stated windows. Residuals alone cannot enclose the omitted spectrum.
+
+Six pinned Init-only Lean modules cover the exact algebra. Probes 976 and 986 treat antiunitary symmetries, conjugate sectors and determinant pairing. Probe 988 establishes twisted-triangle cancellation, a conditional Gram identity and Cartan trace laws. Probe 992 covers the local mass operator, reversal of the endpoint count and the conditional vacuum bound. Probe 1005 proves the scaled Frobenius split, its five-coordinate characterization and the integer hypercharge traces. Probe 1011 bounds the normalized inverse participation ratio for nonnegative integer weights of positive total, proves sharp uniform and single-site endpoints, and checks polarization and halving arithmetic. The verifier rebuilds the modules with fatal warnings, replays the kernel and audits the dependencies of all 42 public theorems for custom axioms. The fitted powers and support fractions remain empirical.
+
+The matched vacuum gap and isolated crossing support fermion binding on the measured slices. Agreement of twisted and harmonic estimates establishes a photon stiffness on each measured mesh. Its drift with sampler age must be resolved before an equilibrium extrapolation. Particle poles, a mobility edge and a lattice-spacing law for the residual color phase remain open.
+ 
+{\small\bibliographystyle{unsrt}\bibliography{references}}
+\end{document}
